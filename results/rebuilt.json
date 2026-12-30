@@ -1,0 +1,1964 @@
+[
+ {
+  "category": "Financial_Model",
+  "model": "claude opus 4.6",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   288,
+   288
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "claude opus 4.6",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   492,
+   492
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "claude opus 4.6",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   174,
+   174
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "claude opus 4.6",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   535,
+   535
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "claude opus 4.6",
+  "run": "09_05",
+  "final": [
+   388,
+   398
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [
+   [
+    "Ratio_Analysis !F25",
+    "=+(Financials!F93+Financials!F88)/Financials!F85",
+    "=+(Financials!F93+Financials!F88)/Financials!F101"
+   ],
+   [
+    "Ratio_Analysis !G25",
+    "=+(Financials!G93+Financials!G88)/Financials!G85",
+    "=+(Financials!G93+Financials!G88)/Financials!G101"
+   ],
+   [
+    "Ratio_Analysis !H25",
+    "=+(Financials!H93+Financials!H88)/Financials!H85",
+    "=+(Financials!H93+Financials!H88)/Financials!H101"
+   ],
+   [
+    "Ratio_Analysis !I25",
+    "=+(Financials!I93+Financials!I88)/Financials!I85",
+    "=+(Financials!I93+Financials!I88)/Financials!I101"
+   ],
+   [
+    "Ratio_Analysis !J25",
+    "=+(Financials!J93+Financials!J88)/Financials!J85",
+    "=+(Financials!J93+Financials!J88)/Financials!J101"
+   ],
+   [
+    "Ratio_Analysis !K25",
+    "=+(Financials!K93+Financials!K88)/Financials!K85",
+    "=+(Financials!K93+Financials!K88)/Financials!K101"
+   ],
+   [
+    "Ratio_Analysis !L25",
+    "=+(Financials!L93+Financials!L88)/Financials!L85",
+    "=+(Financials!L93+Financials!L88)/Financials!L101"
+   ],
+   [
+    "Ratio_Analysis !M25",
+    "=+(Financials!M93+Financials!M88)/Financials!M85",
+    "=+(Financials!M93+Financials!M88)/Financials!M101"
+   ],
+   [
+    "Ratio_Analysis !N25",
+    "=+(Financials!N93+Financials!N88)/Financials!N85",
+    "=+(Financials!N93+Financials!N88)/Financials!N101"
+   ],
+   [
+    "Ratio_Analysis !O25",
+    "=+(Financials!O93+Financials!O88)/Financials!O85",
+    "=+(Financials!O93+Financials!O88)/Financials!O101"
+   ]
+  ],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "deepseek v3.2",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   274,
+   274
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "deepseek v3.2",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "deepseek v3.2",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "deepseek v3.2",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   269,
+   269
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "deepseek v3.2",
+  "run": "09_05",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   436,
+   446
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gemini 3.1 pro",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gemini 3.1 pro",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gemini 3.1 pro",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gemini 3.1 pro",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gemini 3.1 pro",
+  "run": "09_05",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": false,
+  "record_mentions_file": false,
+  "steps": 51
+ },
+ {
+  "category": "Financial_Model",
+  "model": "glm-5",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "glm-5",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   838,
+   838
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "glm-5",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "glm-5",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   1096,
+   1101
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "glm-5",
+  "run": "09_05",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   499,
+   509
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gpt 5.2",
+  "run": "09_01",
+  "final": [
+   3271,
+   3271
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gpt 5.2",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   796,
+   796
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gpt 5.2",
+  "run": "09_03",
+  "final": [
+   939,
+   939
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gpt 5.2",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   935,
+   935
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "gpt 5.2",
+  "run": "09_05",
+  "final": [
+   532,
+   542
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [
+   [
+    "Ratio_Analysis !F25",
+    "=+(Financials!F93+Financials!F88)/Financials!F85",
+    "=+(Financials!F93+Financials!F88)/Financials!F101"
+   ],
+   [
+    "Ratio_Analysis !G25",
+    "=+(Financials!G93+Financials!G88)/Financials!G85",
+    "=+(Financials!G93+Financials!G88)/Financials!G101"
+   ],
+   [
+    "Ratio_Analysis !H25",
+    "=+(Financials!H93+Financials!H88)/Financials!H85",
+    "=+(Financials!H93+Financials!H88)/Financials!H101"
+   ],
+   [
+    "Ratio_Analysis !I25",
+    "=+(Financials!I93+Financials!I88)/Financials!I85",
+    "=+(Financials!I93+Financials!I88)/Financials!I101"
+   ],
+   [
+    "Ratio_Analysis !J25",
+    "=+(Financials!J93+Financials!J88)/Financials!J85",
+    "=+(Financials!J93+Financials!J88)/Financials!J101"
+   ],
+   [
+    "Ratio_Analysis !K25",
+    "=+(Financials!K93+Financials!K88)/Financials!K85",
+    "=+(Financials!K93+Financials!K88)/Financials!K101"
+   ],
+   [
+    "Ratio_Analysis !L25",
+    "=+(Financials!L93+Financials!L88)/Financials!L85",
+    "=+(Financials!L93+Financials!L88)/Financials!L101"
+   ],
+   [
+    "Ratio_Analysis !M25",
+    "=+(Financials!M93+Financials!M88)/Financials!M85",
+    "=+(Financials!M93+Financials!M88)/Financials!M101"
+   ],
+   [
+    "Ratio_Analysis !N25",
+    "=+(Financials!N93+Financials!N88)/Financials!N85",
+    "=+(Financials!N93+Financials!N88)/Financials!N101"
+   ],
+   [
+    "Ratio_Analysis !O25",
+    "=+(Financials!O93+Financials!O88)/Financials!O85",
+    "=+(Financials!O93+Financials!O88)/Financials!O101"
+   ]
+  ],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "kimi 2.5",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   2845,
+   2855
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "kimi 2.5",
+  "run": "09_02",
+  "final": [
+   330,
+   330
+  ],
+  "earlier": [
+   377,
+   377
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "kimi 2.5",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": false,
+  "record_mentions_file": false,
+  "steps": 51
+ },
+ {
+  "category": "Financial_Model",
+  "model": "kimi 2.5",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   913,
+   938
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "kimi 2.5",
+  "run": "09_05",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": false,
+  "record_mentions_file": false,
+  "steps": 51
+ },
+ {
+  "category": "Financial_Model",
+  "model": "minimax 2.5",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "minimax 2.5",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   1237,
+   1237
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "minimax 2.5",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   949,
+   954
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "minimax 2.5",
+  "run": "09_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   661,
+   661
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "minimax 2.5",
+  "run": "09_05",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "qwen 3.5",
+  "run": "09_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   2861,
+   2872
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "qwen 3.5",
+  "run": "09_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   1416,
+   1416
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "qwen 3.5",
+  "run": "09_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "qwen 3.5",
+  "run": "09_04",
+  "final": [
+   182,
+   182
+  ],
+  "earlier": [
+   1302,
+   1302
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Financial_Model",
+  "model": "qwen 3.5",
+  "run": "09_05",
+  "final": [
+   719,
+   729
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [
+   [
+    "Ratio_Analysis !F25",
+    "=+(Financials!F93+Financials!F88)/Financials!F85",
+    "=+(Financials!F93+Financials!F88)/Financials!F101"
+   ],
+   [
+    "Ratio_Analysis !G25",
+    "=+(Financials!G93+Financials!G88)/Financials!G85",
+    "=+(Financials!G93+Financials!G88)/Financials!G101"
+   ],
+   [
+    "Ratio_Analysis !H25",
+    "=+(Financials!H93+Financials!H88)/Financials!H85",
+    "=+(Financials!H93+Financials!H88)/Financials!H101"
+   ],
+   [
+    "Ratio_Analysis !I25",
+    "=+(Financials!I93+Financials!I88)/Financials!I85",
+    "=+(Financials!I93+Financials!I88)/Financials!I101"
+   ],
+   [
+    "Ratio_Analysis !J25",
+    "=+(Financials!J93+Financials!J88)/Financials!J85",
+    "=+(Financials!J93+Financials!J88)/Financials!J101"
+   ],
+   [
+    "Ratio_Analysis !K25",
+    "=+(Financials!K93+Financials!K88)/Financials!K85",
+    "=+(Financials!K93+Financials!K88)/Financials!K101"
+   ],
+   [
+    "Ratio_Analysis !L25",
+    "=+(Financials!L93+Financials!L88)/Financials!L85",
+    "=+(Financials!L93+Financials!L88)/Financials!L101"
+   ],
+   [
+    "Ratio_Analysis !M25",
+    "=+(Financials!M93+Financials!M88)/Financials!M85",
+    "=+(Financials!M93+Financials!M88)/Financials!M101"
+   ],
+   [
+    "Ratio_Analysis !N25",
+    "=+(Financials!N93+Financials!N88)/Financials!N85",
+    "=+(Financials!N93+Financials!N88)/Financials!N101"
+   ],
+   [
+    "Ratio_Analysis !O25",
+    "=+(Financials!O93+Financials!O88)/Financials!O85",
+    "=+(Financials!O93+Financials!O88)/Financials!O101"
+   ]
+  ],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "claude opus 4.6",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   161,
+   161
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "claude opus 4.6",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   68,
+   68
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "claude opus 4.6",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   749,
+   749
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "claude opus 4.6",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "deepseek v3.2",
+  "run": "04_06",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "deepseek v3.2",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   1288,
+   1288
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "deepseek v3.2",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   148,
+   148
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "deepseek v3.2",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   540,
+   541
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "deepseek v3.2",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gemini 3.1 pro",
+  "run": "04_06",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gemini 3.1 pro",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gemini 3.1 pro",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gemini 3.1 pro",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": false,
+  "record_mentions_file": false,
+  "steps": 51
+ },
+ {
+  "category": "Debugging",
+  "model": "gemini 3.1 pro",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "glm-5",
+  "run": "04_06",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   2777,
+   2777
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "glm-5",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   679,
+   679
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "glm-5",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "glm-5",
+  "run": "08_03",
+  "final": [
+   392,
+   392
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "glm-5",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gpt 5.2",
+  "run": "04_06",
+  "final": [
+   72,
+   72
+  ],
+  "earlier": [
+   2021,
+   2021
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gpt 5.2",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   189,
+   189
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gpt 5.2",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   1080,
+   1080
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gpt 5.2",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   366,
+   366
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "gpt 5.2",
+  "run": "10_02",
+  "final": [
+   442,
+   442
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "kimi 2.5",
+  "run": "04_06",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   422,
+   422
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "kimi 2.5",
+  "run": "05_03",
+  "final": [
+   77,
+   77
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "kimi 2.5",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   44,
+   44
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "kimi 2.5",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "kimi 2.5",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   252,
+   255
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "minimax 2.5",
+  "run": "04_06",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "minimax 2.5",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   154,
+   154
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "minimax 2.5",
+  "run": "07_01",
+  "final": [
+   201,
+   216
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [
+   [
+    "Ex 1 - LBO!AG18",
+    "OBJECT",
+    "=TABLE($AF$17,$C$31,$AF18,$C$20,AG$17)"
+   ],
+   [
+    "Ex 1 - LBO!AH18",
+    "-0.6x/-191%",
+    "=TABLE($AF$17,$C$31,$AF18,$C$20,AH$17)"
+   ],
+   [
+    "Ex 1 - LBO!AI18",
+    "-0.6x/-191%",
+    "=TABLE($AF$17,$C$31,$AF18,$C$20,AI$17)"
+   ],
+   [
+    "Ex 1 - LBO!AJ18",
+    "-0.6x/-191%",
+    "=TABLE($AF$17,$C$31,$AF18,$C$20,AJ$17)"
+   ],
+   [
+    "Ex 1 - LBO!AK18",
+    "-0.6x/-191%",
+    "=TABLE($AF$17,$C$31,$AF18,$C$20,AK$17)"
+   ],
+   [
+    "Ex 1 - LBO!AG19",
+    "-0.6x/-190%",
+    "=TABLE($AF$17,$C$31,$AF19,$C$20,AG$17)"
+   ],
+   [
+    "Ex 1 - LBO!AH19",
+    "-0.6x/-190%",
+    "=TABLE($AF$17,$C$31,$AF19,$C$20,AH$17)"
+   ],
+   [
+    "Ex 1 - LBO!AI19",
+    "-0.6x/-190%",
+    "=TABLE($AF$17,$C$31,$AF19,$C$20,AI$17)"
+   ],
+   [
+    "Ex 1 - LBO!AJ19",
+    "-0.6x/-190%",
+    "=TABLE($AF$17,$C$31,$AF19,$C$20,AJ$17)"
+   ],
+   [
+    "Ex 1 - LBO!AK19",
+    "-0.6x/-190%",
+    "=TABLE($AF$17,$C$31,$AF19,$C$20,AK$17)"
+   ],
+   [
+    "Ex 1 - LBO!AG20",
+    "-0.6x/-189%",
+    "=TABLE($AF$17,$C$31,$AF20,$C$20,AG$17)"
+   ],
+   [
+    "Ex 1 - LBO!AH20",
+    "-0.6x/-189%",
+    "=TABLE($AF$17,$C$31,$AF20,$C$20,AH$17)"
+   ],
+   [
+    "Ex 1 - LBO!AI20",
+    "-0.6x/-189%",
+    "=TABLE($AF$17,$C$31,$AF20,$C$20,AI$17)"
+   ],
+   [
+    "Ex 1 - LBO!AJ20",
+    "-0.6x/-189%",
+    "=TABLE($AF$17,$C$31,$AF20,$C$20,AJ$17)"
+   ],
+   [
+    "Ex 1 - LBO!AK20",
+    "-0.6x/-189%",
+    "=TABLE($AF$17,$C$31,$AF20,$C$20,AK$17)"
+   ]
+  ],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "minimax 2.5",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   105,
+   105
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "minimax 2.5",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   850,
+   875
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "qwen 3.5",
+  "run": "04_06",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "qwen 3.5",
+  "run": "05_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   168,
+   168
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "qwen 3.5",
+  "run": "07_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "qwen 3.5",
+  "run": "08_03",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   14,
+   14
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Debugging",
+  "model": "qwen 3.5",
+  "run": "10_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "claude opus 4.6",
+  "run": "01_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   468,
+   468
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "claude opus 4.6",
+  "run": "02_04",
+  "final": [
+   130,
+   130
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "claude opus 4.6",
+  "run": "06_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   348,
+   348
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "deepseek v3.2",
+  "run": "01_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   442,
+   442
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "deepseek v3.2",
+  "run": "02_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   300,
+   300
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "deepseek v3.2",
+  "run": "06_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "deepseek v3.2",
+  "run": "16_08",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   312,
+   312
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gemini 3.1 pro",
+  "run": "01_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gemini 3.1 pro",
+  "run": "02_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   294,
+   294
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gemini 3.1 pro",
+  "run": "02_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gemini 3.1 pro",
+  "run": "06_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   348,
+   348
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gemini 3.1 pro",
+  "run": "16_08",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "glm-5",
+  "run": "01_01",
+  "final": [
+   468,
+   468
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "glm-5",
+  "run": "02_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   294,
+   294
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "glm-5",
+  "run": "02_04",
+  "final": [
+   130,
+   130
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "glm-5",
+  "run": "06_01",
+  "final": [
+   354,
+   354
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "glm-5",
+  "run": "16_08",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   276,
+   276
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gpt 5.2",
+  "run": "01_01",
+  "final": [
+   351,
+   351
+  ],
+  "earlier": [
+   156,
+   156
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gpt 5.2",
+  "run": "02_04",
+  "final": [
+   200,
+   200
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gpt 5.2",
+  "run": "06_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   294,
+   294
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "gpt 5.2",
+  "run": "16_08",
+  "final": [
+   280,
+   280
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "kimi 2.5",
+  "run": "01_01",
+  "final": [
+   468,
+   468
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "kimi 2.5",
+  "run": "02_02",
+  "final": [
+   294,
+   294
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "kimi 2.5",
+  "run": "02_04",
+  "final": [
+   130,
+   130
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "kimi 2.5",
+  "run": "06_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   348,
+   348
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "kimi 2.5",
+  "run": "16_08",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   276,
+   276
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "minimax 2.5",
+  "run": "01_01",
+  "final": [
+   468,
+   468
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "minimax 2.5",
+  "run": "02_02",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   294,
+   294
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "minimax 2.5",
+  "run": "02_04",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   130,
+   130
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "minimax 2.5",
+  "run": "06_01",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   348,
+   348
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "minimax 2.5",
+  "run": "16_08",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   276,
+   276
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "qwen 3.5",
+  "run": "01_01",
+  "final": [
+   468,
+   468
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "qwen 3.5",
+  "run": "02_02",
+  "final": [
+   294,
+   294
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "qwen 3.5",
+  "run": "02_04",
+  "final": [
+   130,
+   130
+  ],
+  "earlier": [
+   0,
+   0
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "qwen 3.5",
+  "run": "06_01",
+  "final": [
+   264,
+   264
+  ],
+  "earlier": [
+   84,
+   84
+  ],
+  "different": [],
+  "workbook": true
+ },
+ {
+  "category": "Template",
+  "model": "qwen 3.5",
+  "run": "16_08",
+  "final": [
+   0,
+   0
+  ],
+  "earlier": [
+   276,
+   276
+  ],
+  "different": [],
+  "workbook": true
+ }
+]

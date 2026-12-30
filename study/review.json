@@ -1,0 +1,108 @@
+[
+ {
+  "task": "Template 01_01",
+  "models": [
+   "claude opus 4.6",
+   "deepseek v3.2",
+   "glm-5",
+   "gpt 5.2",
+   "kimi 2.5",
+   "minimax 2.5",
+   "qwen 3.5"
+  ],
+  "cells": "BondAccounting!.*",
+  "decision": "mistake",
+  "why": "Numbers are typed in where the schedule needs formulas. (The task text asks to complete the schedule; it does not mention formulas.)"
+ },
+ {
+  "task": "Template 02_04",
+  "models": [
+   "glm-5",
+   "gpt 5.2",
+   "kimi 2.5",
+   "minimax 2.5",
+   "qwen 3.5"
+  ],
+  "cells": "DebtWaterfall!.*",
+  "decision": "mistake",
+  "why": "Numbers are typed in where the debt schedule needs formulas. (The task text only names the interest method.)"
+ },
+ {
+  "task": "Template 02_02",
+  "models": [
+   "qwen 3.5"
+  ],
+  "cells": "DebtWaterfall!B[89]",
+  "decision": "mistake",
+  "why": "Two typed numbers, although the task says to make sure that all formulas are correct. (The answer itself types these two rows from the second year on.)"
+ },
+ {
+  "task": "Template 16_08",
+  "models": [
+   "minimax 2.5"
+  ],
+  "cells": "NOI_Analysis!C8",
+  "decision": "mistake",
+  "why": "A working formula of the template, units times size, was replaced by its result."
+ },
+ {
+  "task": "Financial_Model 09_05",
+  "models": [
+   "claude opus 4.6",
+   "deepseek v3.2",
+   "glm-5",
+   "gpt 5.2",
+   "minimax 2.5",
+   "qwen 3.5"
+  ],
+  "cells": "Ratio_Analysis !.31",
+  "decision": "open to debate",
+  "why": "The answer leaves the minority interest out of book value per share and divides by the basic number of shares. All six models count the minority interest in, and three of them divide by the diluted number. In most years the difference is under 1%, so the value check lets it pass, but the cells move by another amount. The usual definition leaves the minority interest out too, but the task gives none, and Halluminate's audit of the benchmark (November 2026) lists it as ambiguous."
+ },
+ {
+  "task": "Financial_Model 09_02",
+  "models": [
+   "qwen 3.5"
+  ],
+  "cells": "Financials!.131",
+  "decision": "mistake",
+  "why": "The cash check subtracts the opening balance and the increase from the closing balance, which is their sum. It is always zero and can never report a problem."
+ },
+ {
+  "task": "Financial_Model 09_02",
+  "models": [
+   "kimi 2.5"
+  ],
+  "cells": "Financials!.131",
+  "decision": "fair alternative",
+  "why": "The cash check subtracts in the other order. It is zero in the same cases."
+ },
+ {
+  "task": "Template 01_01",
+  "models": [
+   "gemini 3.1 pro"
+  ],
+  "cells": "BondAccounting!H17",
+  "decision": "fair alternative",
+  "why": "The last step adds that year's amortization; the answer adds whatever is missing to the face value. Both agree while the bond's terms fit together. The template holds the coupon and the repayment twice, and a test that changes only one copy breaks that."
+ },
+ {
+  "task": "Debugging 01_07",
+  "models": [
+   "gemini 3.1 pro"
+  ],
+  "cells": "Ex 4 - Organic Operating Model!F13",
+  "decision": "fair alternative",
+  "why": "The answer keeps the total typed and works out the remainder. The agent typed the remainder and adds up the total, as the columns next to it do."
+ },
+ {
+  "task": "Financial_Model 09_04",
+  "models": [
+   "glm-5",
+   "qwen 3.5"
+  ],
+  "cells": "Valuation!G6[0134]",
+  "decision": "fair alternative",
+  "why": "The answer types the middle discount rate of its sensitivity table, because an Excel what-if table breaks when that rate is linked to the cell the table changes. The agents built the table with ordinary formulas, where the link does no harm."
+ }
+]
