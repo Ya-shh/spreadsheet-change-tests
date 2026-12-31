@@ -4,6 +4,7 @@ import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 IMAGE = os.environ.get("CHANGE_TESTS_IMAGE", "spreadsheet-change-tests")
+BUILD = "To build it: docker build -t spreadsheet-change-tests https://github.com/Ya-shh/spreadsheet-change-tests.git"
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOCKED = [
     "--network",

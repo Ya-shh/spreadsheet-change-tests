@@ -5,8 +5,8 @@ import openpyxl, pytest
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.formula import ArrayFormula
 from changetests import driver
-from changetests.cellmap import Workbook, reach
-from changetests.check import Task, judge, passes_value_check, patch, spelling
+from changetests.cellmap import Workbook
+from changetests.check import Task, grade, judge, passes_value_check, patch, spelling
 from changetests.choose import change, usable
 from changetests.compare import moved_alike, same
 
@@ -120,23 +120,17 @@ def test_saving_a_file_again_is_not_the_agents_work():
         assert spelling(before) != spelling(after)
 
 
-def grade(folder, blank, answer, agent):
-    """The whole test for one agent's workbook, as in changetests/check.py: {cell: (verdict, is it a first wrong cell)}."""
+def verdicts(folder, blank, answer, agent):
+    """The whole test for one agent's workbook: {cell: (verdict, does an error start here)}."""
     folder.chmod(0o755)
-    files = {
-        n: save(folder / f"{n}.xlsx", c) for n, c in (("input", blank), ("answer", answer), ("agent", agent))
-    }
-    task, sub = Task(files["input"], files["answer"], "'Model'!B1:B10"), Workbook(files["agent"])
-    start = driver.run({n: {"file": f, "changes": task.changes} for n, f in files.items()}, str(folder / "start"))
-    edits = patch(task, sub, *(start[n]["base"] for n in ("input", "answer", "agent")))
-    job = {"file": files["agent"], "changes": task.changes, "patch": edits}
-    result = driver.run({"agent": job}, str(folder / "work"))["agent"]
-    cells = judge(task, sub, start["answer"], result, {tuple(e[:2]) for e in edits})
-    return {k[1]: (c["verdict"], c.get("first", False)) for k, c in cells.items()}
+    files = [save(folder / f"{n}.xlsx", c) for n, c in (("input", blank), ("answer", answer), ("agent", agent))]
+    result = grade(*files, "'Model'!B1:B10")
+    first = {m["cell"] for m in result["mistakes"]}
+    return {a.split("!")[1]: (verdict, a in first) for a, verdict in result["cells"].items()}
 
 
 def test_the_first_wrong_cell_is_named_even_if_it_is_wrong_from_the_start(tmp_path):
-    got = grade(tmp_path, TEMPLATE, {**TEMPLATE, **ANSWER}, {**TEMPLATE, **ANSWER, "B8": "=B6+B7-B5"})
+    got = verdicts(tmp_path, TEMPLATE, {**TEMPLATE, **ANSWER}, {**TEMPLATE, **ANSWER, "B8": "=B6+B7-B5"})
     assert {a for a, (_, first) in got.items() if first} == {"B8"}
     assert {a for a, (verdict, _) in got.items() if verdict == "wrong at the start"} == {"B8", "B9", "B10"}
 
@@ -145,14 +139,14 @@ def test_the_first_wrong_cell_is_named_even_if_it_is_wrong_from_the_start(tmp_pa
 def test_an_agent_cannot_escape_by_writing_over_the_inputs(tmp_path, results, verdict):
     """The inputs become a formula, a formula that seems to read something, another number, a link to a copy and an array."""
     hidden = {"B1": "=250", "B2": "=140+0*B4", "B3": 95, "B4": "=D4", "D4": 0.25, "B5": ArrayFormula("B5", "=40")}
-    got = grade(tmp_path, TEMPLATE, {**TEMPLATE, **ANSWER}, {**TEMPLATE, **hidden, **results})
+    got = verdicts(tmp_path, TEMPLATE, {**TEMPLATE, **ANSWER}, {**TEMPLATE, **hidden, **results})
     assert {a: v for a, (v, _) in got.items()} == dict.fromkeys(ANSWER, verdict)
 
 
 def test_typed_numbers_behind_a_link_do_not_pass(tmp_path):
     typed = {"D6": 35000, "D7": 12600, "D8": 22360, "D9": 16770, "D10": 69960}
     links = {a: f"=D{a[1:]}" for a in ANSWER}  # each one is a formula without a typed number
-    got = grade(tmp_path, TEMPLATE, {**TEMPLATE, **ANSWER}, {**TEMPLATE, **typed, **links})
+    got = verdicts(tmp_path, TEMPLATE, {**TEMPLATE, **ANSWER}, {**TEMPLATE, **typed, **links})
     assert {verdict for verdict, _ in got.values()} == {"inherited"}
 
 
@@ -161,14 +155,15 @@ def test_a_mistake_repaired_in_another_cell_stays_repaired(tmp_path):
     blank = {**TEMPLATE, "B7": "=-B3*B2", "B8": "=B6-B7-B5"}
     answer = {**ANSWER, "B7": "=-B3*B2", "B8": "=B6+B7-B5"}
     agent = {**blank, "B6": "=B1*B2", "B7": "=B3*B2", "B9": "=B8*(1-B4)"}
-    got = grade(tmp_path, blank, {**blank, **answer}, agent)
-    assert got == {"B6": ("holds", False), "B7": ("wrong at the start", True), "B9": ("holds", False)}
+    got = verdicts(tmp_path, blank, {**blank, **answer}, agent)
+    holds = dict.fromkeys(["B6", "B8", "B9"], ("holds", False))
+    assert got == {**holds, "B7": ("wrong at the start", True), "B10": ("not done", True)}
 
 
 def test_a_cell_left_blank_is_not_held_against_the_formula_that_reads_it(tmp_path):
     blank = {**{k: v for k, v in TEMPLATE.items() if k != "B5"}, "C1": 40}
     answer = {**blank, "B5": "=C1", **ANSWER}
-    assert grade(tmp_path, blank, answer, {**blank, **ANSWER})["B8"] == ("inherited", False)
+    assert verdicts(tmp_path, blank, answer, {**blank, **ANSWER})["B8"] == ("inherited", False)
 
 
 def test_the_template_and_typed_numbers_in_the_answer_are_not_held_against_the_agent(tmp_path):
@@ -178,7 +173,8 @@ def test_the_template_and_typed_numbers_in_the_answer_are_not_held_against_the_a
     profit = {"B7": "=B4*B3-B5"}
     saved = {"B3": float(f"{97.28 / 1234.5:.15g}"), "B6": "=SUM(B4)/2"}
     answer = {**blank, "B3": "=B2/B1", "B5": 40, **profit}
-    assert grade(tmp_path, blank, answer, {**blank, **saved, "B5": "=B4*0.008", **profit}) == {"B7": ("holds", False)}
+    got = verdicts(tmp_path, blank, answer, {**blank, **saved, "B5": "=B4*0.008", **profit})
+    assert got == dict.fromkeys(["B6", "B7"], ("holds", False))
 
 
 def test_links_through_other_sheets_names_and_whole_columns(tmp_path):

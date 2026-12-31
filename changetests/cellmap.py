@@ -24,6 +24,10 @@ WHAT_IF = re.compile(r"^=\s*(TABLE|MULTIPLE\.OPERATIONS)\(", re.I)
 LARGEST = 20_000_000  # cells in the used part of one sheet; a single note in the last cell of a sheet makes 17 billion
 
 
+class CannotTest(Exception):
+    """A file or a range of cells cannot be used. The message says why."""
+
+
 def cells_in(ref):
     c1, r1, c2, r2 = range_boundaries(ref)
     (c1, c2), (r1, r2) = sorted((c1, c2)), sorted((r1, r2))
@@ -41,17 +45,17 @@ def graded_cells(ranges, sheets):
         else:
             cur += ch
     if cur.strip():
-        raise SystemExit(f"{ranges}: a quotation mark is missing")
+        raise CannotTest(f"{ranges}: a quotation mark is missing")
     known, found = {s.strip().lower(): s for s in sheets}, []
     for part in filter(None, parts):
         sheet, _, ref = part.rpartition("!")
         sheet = known.get(sheet.strip().strip("'").replace("''", "'").strip().lower()) if sheet else sheets[0]
         if not sheet:
-            raise SystemExit(f"{part}: the answer workbook has no such sheet, only {', '.join(sheets)}")
+            raise CannotTest(f"{part}: the answer workbook has no such sheet, only {', '.join(sheets)}")
         try:
             found += [(sheet, a) for a in cells_in(ref.replace("$", "").strip())]
         except (TypeError, ValueError):
-            raise SystemExit(f"{part}: write the cells as in 'Model!B9:B12'")
+            raise CannotTest(f"{part}: write the cells as in 'Model!B9:B12'")
     return found
 
 
@@ -62,7 +66,7 @@ class Workbook:
         try:
             book = openpyxl.load_workbook(path)
         except Exception as e:
-            raise SystemExit(f"{path}: cannot be read as an .xlsx workbook ({e})")
+            raise CannotTest(f"{path}: cannot be read as an .xlsx workbook ({e})")
         self.sheets = book.sheetnames
         self.formula, self.typed, self.format, self.array, self.what_if, self.moving = (
             {},
@@ -78,7 +82,7 @@ class Workbook:
         self._boxes = {}
         for sheet, (columns, rows) in self._size.items():
             if columns * rows > LARGEST:
-                raise SystemExit(f"{path}: sheet {sheet} reaches down to row {rows} and across to column {columns}, too large to test")
+                raise CannotTest(f"{path}: sheet {sheet} reaches down to row {rows} and across to column {columns}, too large to test")
         for ws in book.worksheets:
             for row in ws.iter_rows():
                 for c in row:

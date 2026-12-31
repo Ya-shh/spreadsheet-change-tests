@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spreadsheet-change-tests"
+version = "0.1.0"
+description = "Does an AI agent's spreadsheet still work when an input changes? Tests written automatically from the answer's formulas."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yash" }]
+requires-python = ">=3.12"
+dependencies = ["openpyxl>=3.1.5,<4", "networkx>=3.7,<4"]
+
+[project.scripts]
+change-tests = "changetests.check:main"
+
+[project.urls]
+Homepage = "https://github.com/Ya-shh/spreadsheet-change-tests"
+
+[tool.setuptools]
+packages = ["changetests"]

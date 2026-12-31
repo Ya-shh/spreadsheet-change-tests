@@ -2,8 +2,11 @@
 
   python -m changetests.check --input task.xlsx --answer answer.xlsx --submission agent.xlsx --graded 'Model!B2:H40'
 
+With --json it prints the result of grade() as JSON. The command ends with 0 if the workbook passes the value check and every
+judged cell stays right after every change, with 1 if something is wrong, and with 2 if it could not be tested.
+
 Four rules. The first three keep the test fair to the agent:
-  1. Only cells the agent wrote are judged. If the blank template already held something else than the answer (a typed number
+  1. Only cells the agent wrote can be blamed. If the blank template already held something else than the answer (a typed number
      or a wrong formula), the agent left it alone and both give the same number, the answer's formula is put in first,
      unless it gives another number in this workbook.
   2. A typed number in the answer is not held against an agent who used a formula there: the answer's number is put in first.
@@ -13,14 +16,16 @@ Four rules. The first three keep the test fair to the agent:
 """
 
 import argparse
+import json
 import math
 import re
+import sys
 import tempfile
 import zipfile
 from collections import Counter
 
 from . import driver
-from .cellmap import Workbook, graded_cells, reach
+from .cellmap import CannotTest, Workbook, graded_cells, reach
 from .choose import all_inputs, one_input, pick_by_map, usable
 from .compare import moved_alike, same
 
@@ -110,6 +115,22 @@ def patch(task, sub, input_base, answer_base, sub_base):
     return edits
 
 
+def moves(task, answer, k):
+    """Does any of the changes move this cell of the answer?"""
+    start = value(answer, None, k)
+    return any(not moved_alike(start, start, start, value(answer, i, k)) for i in range(len(task.changes)))
+
+
+def stays_right(task, answer, result, k):
+    """Right at the start and after every change."""
+    return all(agrees(answer, result, i, k) for i in (None, *range(len(task.changes))))
+
+
+def asked(task, k):
+    """Did the answer put a formula into this cell, or change the one the template had?"""
+    return k in task.answer.formula and not alike(task.answer.content(k), task.input.content(k))
+
+
 def judge(task, sub, answer, result, patched):
     """What happens to every graded cell the agent wrote and that has a formula in the answer."""
     out, tests = {}, range(len(task.changes))
@@ -124,10 +145,9 @@ def judge(task, sub, answer, result, patched):
             first = all(agrees(answer, result, None, p) for p in reads)
             out[k] = {**got, "verdict": "wrong at the start", "first": first, "expected": start, "got": value(result, None, k)}
             continue
-        moved = any(not moved_alike(start, start, start, value(answer, i, k)) for i in tests)
         broken = [i for i in tests if not agrees(answer, result, i, k)]
         if not broken:
-            out[k] = {**got, "verdict": "holds" if moved else "never moved"}
+            out[k] = {**got, "verdict": "holds" if moves(task, answer, k) else "never moved"}
             continue
         blamed = [i for i in broken if all(agrees(answer, result, i, p) for p in reads)]
         verdict = "inherited" if not blamed else "typed number" if k not in sub.formula else "wrong formula"
@@ -151,14 +171,145 @@ def run(jobs, work):
     out = driver.run(jobs, work, quiet=True)
     for name, result in out.items():
         if "error" in result:
-            hint = " Is Docker running, and is the image built (see README)?" if result["error"] == "no result" else ""
-            raise SystemExit(f"{name}: {result['error']}.{hint}")
+            hint = f" Is Docker running, and is the image built? {driver.BUILD}" if result["error"] == "no result" else ""
+            raise CannotTest(f"{name}: {result['error']}.{hint}")
     return out
+
+
+def verdicts(task, sub, answer, own, result, patched):
+    """What happens to every graded cell that has a formula in the answer, whoever wrote it. Two runs of the agent's workbook are used:
+    own (only inputs put back, rule 4) and result (all cells aligned). Returns the verdicts and the cells that are not judged (rule 1)."""
+    judged, out, left = judge(task, sub, answer, result, patched), {}, []
+    for k in task.graded:
+        if k not in task.answer.formula:
+            continue
+        written, right_now, steady = k in judged, agrees(answer, own, None, k), stays_right(task, answer, own, k)
+        got = {"answer": task.answer.formula[k], "agent": sub.content(k)}
+        if asked(task, k) and not written and right_now and not (steady and list(k) in result["undone"]):
+            left.append(k)
+        # what is right in the agent's own workbook is right. A formula of the template may also need the numbers of rule 2
+        elif steady or not written and not asked(task, k) and stays_right(task, answer, result, k):
+            out[k] = {**got, "verdict": "holds" if moves(task, answer, k) else "never moved"}
+        elif written:
+            out[k] = judged[k]
+        elif asked(task, k):
+            out[k] = {**got, "verdict": "not done", "expected": value(answer, None, k), "got": value(own, None, k)}
+        else:  # the template's own formula, so the error comes from a cell it reads
+            out[k] = {**got, "verdict": "inherited" if right_now else "wrong at the start"}
+    return out, left
+
+
+def grade(input_path, answer_path, submission_path, graded):
+    """Test one workbook. Returns what the command prints, as a dict that can be written as JSON:
+
+      passed       the workbook passes the value check and every judged cell stays right after every change
+      value_check  every graded cell has the right number at the start
+      score        of the graded cells with a formula in the answer, the share that is right and stays right after every change.
+                   Cells that are right but that no change moves are left out, and so are those not judged. None if there are none left
+      right, of    the two numbers behind the score
+      changes      how many inputs were changed alone, how many together, and how many times
+      cells        the verdict on each of these cells
+      mistakes     the cells where an error starts, with the change that shows it
+      notes        what was not judged, and what was put back first
+      careful      some cells did not return to their first value after the changes, so the verdicts may be wrong
+
+    Raises CannotTest if a file or a range cannot be used.
+    """
+    for path in (input_path, answer_path, submission_path):
+        if not zipfile.is_zipfile(path):
+            raise CannotTest(f"{path}: no such file, or not an .xlsx workbook")
+    task, sub = Task(input_path, answer_path, graded), Workbook(submission_path)
+    if not task.values:
+        raise CannotTest("Nothing to test: no input that can be changed feeds a formula that the answer adds in the graded cells.")
+    with tempfile.TemporaryDirectory() as work:
+        start = run(
+            {
+                "input": {"file": input_path, "changes": []},
+                "answer": {"file": answer_path, "changes": task.changes},
+                "submission": {"file": submission_path, "changes": []},
+            },
+            work,
+        )
+        edits = patch(task, sub, *(start[n]["base"] for n in ("input", "answer", "submission")))
+        job = {"file": submission_path, "changes": task.changes}
+        inputs = [e for e in edits if tuple(e[:2]) in task.values]
+        both = run({"submission": {**job, "patch": edits}, "own": {**job, "patch": inputs}}, work)
+    answer, result = start["answer"], both["submission"]
+    cells, left = verdicts(task, sub, answer, both["own"], result, {tuple(e[:2]) for e in edits})
+    counted = [c["verdict"] for c in cells.values() if c["verdict"] != "never moved"]
+    first = start["submission"] | {"after": []}
+    right, value_check = counted.count("holds"), passes_value_check(task, answer, first)
+    name = lambda k: f"{k[0]}!{k[1]}"
+
+    mistakes = []
+    for k, c in cells.items():
+        if c["verdict"] in ("typed number", "wrong formula", "not done") or c.get("first"):
+            ch = task.changes[c["changes"][0]] if "changes" in c else None
+            shown_by = ch and (f"{name(ch[0])} set to {ch[0][2]:.12g}" if len(ch) == 1 else "all inputs changed")
+            agent = c["agent"] if isinstance(c["agent"], (int, float, str, type(None))) else str(c["agent"])
+            mistakes.append(
+                {"cell": name(k), "verdict": c["verdict"], "change": shown_by, "expected": c["expected"], "got": c["got"]}
+                | {"answer": c["answer"], "agent": agent}
+            )
+
+    notes = []
+    if other := [k for k in task.graded if k not in task.answer.formula and not agrees(answer, first, None, k)]:
+        want, got = value(answer, None, other[0]), value(first, None, other[0])
+        notes.append(
+            f"Text or typed numbers that differ from the answer: {len(other)}. The first is {name(other[0])}: "
+            f"expected {'nothing' if want is None else repr(want)}, got {'nothing' if got is None else repr(got)}."
+        )
+    if task.left_out:
+        notes.append(f"{task.left_out} cells were not judged, because they belong to a what-if table in the answer.")
+    if missing := {s for s, _ in [*task.graded, *task.values]} - set(sub.sheets):
+        notes.append(f"The submission has no sheet named {', '.join(sorted(missing))}.")
+    for s, x, v in sorted(inputs):
+        if s in sub.sheets:
+            did = "deleted this input" if sub.content((s, x)) is None else f"wrote {sub.content((s, x))!r} over this input"
+            notes.append(f"{s}!{x}: the agent {did}. The test put {v} back first.")
+    swapped = {(s, x) for s, x, v in edits if str(v).startswith("=") and [s, x] not in result["undone"]} - set(task.values)
+    for k in sorted({*left, *(k for k in swapped if k not in cells and untouched(task, sub, k))}):
+        was = "it empty" if sub.content(k) is None else f"{sub.content(k)} as it was"
+        notes.append(f"{name(k)}: not judged. The agent left {was}, the answer has {task.answer.formula[k]}. The numbers agree within 1%.")
+    return {
+        "passed": value_check and right == len(counted),
+        "value_check": value_check,
+        "score": right / len(counted) if counted else None,
+        "right": right,
+        "of": len(counted),
+        "changes": {"alone": task.singles, "together": len(task.values), "times": len(task.changes) - task.singles},
+        "cells": {name(k): c["verdict"] for k, c in cells.items()},
+        "mistakes": mistakes,
+        "notes": notes,
+        "careful": any(r["drift"] or r["restless"] for r in (answer, result, both["own"])),
+    }
+
+
+def report(r):
+    """The result of grade() as lines of text."""
+    yield f"Value check: {'pass' if r['value_check'] else 'fail'}"
+    yield "{alone} inputs changed one at a time, then all {together} together {times} times".format(**r["changes"])
+    if r["of"]:
+        yield f"Score: {r['score']:.2f} ({r['right']} of {r['of']} cells right after every change)"
+    else:
+        yield "Score: none, because no change moves a graded cell"
+    for verdict, n in Counter(r["cells"].values()).most_common():
+        yield f"  {n:4d} {'cell' if n == 1 else 'cells'}: {verdict}"
+    if r["careful"]:
+        yield "  Careful: some cells did not return to their first value after the changes. The verdicts may be wrong."
+    yield from (f"  {note}" for note in r["notes"])
+    for m in r["mistakes"]:
+        if m["agent"] is None:
+            continue  # an empty cell; the number of cells not done is enough
+        numbers = f"xpected {m['expected']}, got {m['got']}. Answer {m['answer']}, agent {m['agent']}"
+        yield f"  {m['cell']}: {m['verdict']}. " + (f"{m['change']}: e{numbers}" if m["change"] else f"E{numbers}")
 
 
 def main():
     p = argparse.ArgumentParser(
-        description="Change the inputs of a spreadsheet and see whether an agent's version still agrees with the answer."
+        description="Change the inputs of a spreadsheet and see whether an agent's version still agrees with the answer.",
+        epilog="Ends with 0 if the workbook passes the value check and every judged cell stays right after every change, "
+        "1 if something is wrong, 2 if it could not be tested.",
     )
     for name, text in {
         "--input": "the blank workbook the agent was given",
@@ -167,67 +318,16 @@ def main():
         "--graded": "the cells to judge, such as 'Model!B9:B12'; put a comma between several ranges",
     }.items():
         p.add_argument(name, required=True, help=text)
+    p.add_argument("--json", action="store_true", help="print the result as JSON")
     a = p.parse_args()
-    for path in (a.input, a.answer, a.submission):
-        if not zipfile.is_zipfile(path):
-            raise SystemExit(f"{path}: no such file, or not an .xlsx workbook")
-    task, sub = Task(a.input, a.answer, a.graded), Workbook(a.submission)
-    if not task.values:
-        raise SystemExit("Nothing to test: no input that can be changed feeds a formula in the --graded cells.")
-    with tempfile.TemporaryDirectory() as work:
-        start = run(
-            {
-                "input": {"file": a.input, "changes": []},
-                "answer": {"file": a.answer, "changes": task.changes},
-                "submission": {"file": a.submission, "changes": []},
-            },
-            work,
-        )
-        edits = patch(task, sub, *(start[n]["base"] for n in ("input", "answer", "submission")))
-        job = {"file": a.submission, "changes": task.changes}
-        inputs = [e for e in edits if tuple(e[:2]) in task.values]
-        both = run({"submission": {**job, "patch": edits}, "own": {**job, "patch": inputs}}, work)
-    result = both["submission"]
-    cells = judge(task, sub, start["answer"], result, {tuple(e[:2]) for e in edits})
-    own = judge(task, sub, start["answer"], both["own"], set())  # without the answer's formulas: what is right here is right
-    cells = {k: own[k] if own[k]["verdict"] == "holds" else c for k, c in cells.items()}
-    print(
-        "Value check:",
-        "pass" if passes_value_check(task, start["answer"], start["submission"] | {"after": []}) else "fail",
-    )
-    print(
-        f"{task.singles} inputs changed one at a time, then all {len(task.values)} together {len(task.changes) - task.singles} times"
-    )
-    for verdict, n in Counter(c["verdict"] for c in cells.values()).most_common():
-        print(f"  {n:4d} cells: {verdict}")
-    if empty := sum(k in task.answer.formula and sub.content(k) is None and k not in cells for k in task.graded):
-        print(f"  {empty:4d} cells: not judged, because the agent left them empty")
-    if task.left_out:
-        print(f"  {task.left_out:4d} cells: not judged, because they belong to a what-if table in the answer")
-    if missing := {s for s, _ in [*task.graded, *task.values]} - set(sub.sheets):
-        print(f"  The submission has no sheet named {', '.join(sorted(missing))}.")
-    if any(r["drift"] or r["restless"] for r in (start["answer"], result)):
-        print("  Careful: some cells did not return to their first value after the changes. The verdicts may be wrong.")
-    for s, x, v in sorted(edits):
-        k = (s, x)
-        if k in task.values and s in sub.sheets:
-            did = "deleted this input" if sub.content(k) is None else f"wrote {sub.content(k)!r} over this input"
-            print(f"  {s}!{x}: the agent {did}. The test put {v} back first.")
-        elif str(v).startswith("=") and untouched(task, sub, k) and [s, x] not in result["undone"]:
-            left = "it empty" if sub.content(k) is None else f"{sub.content(k)} as it was"
-            print(f"  {s}!{x}: not judged. The agent left {left}, the answer has {v}. The numbers agree within 1%.")
-    for k, c in cells.items():
-        if c.get("first"):
-            print(
-                f"  {k[0]}!{k[1]}: wrong at the start. Expected {c['expected']}, got {c['got']}. Answer {c['answer']}, agent {c['agent']}"
-            )
-        if c["verdict"] in ("typed number", "wrong formula"):
-            ch = task.changes[c["changes"][0]]
-            what = f"{ch[0][0]}!{ch[0][1]} set to {ch[0][2]:.12g}" if len(ch) == 1 else "all inputs changed"
-            print(
-                f"  {k[0]}!{k[1]}: {c['verdict']}. {what}: expected {c['expected']}, got {c['got']}. Answer {c['answer']}, agent {c['agent']}"
-            )
+    try:
+        result = grade(a.input, a.answer, a.submission, a.graded)
+    except CannotTest as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=1, ensure_ascii=False) if a.json else "\n".join(report(result)))
+    return 0 if result["passed"] else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
